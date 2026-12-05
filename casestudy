@@ -1,0 +1,52 @@
+Case Study: Comparative Evaluation of Hybrid RAG vs. Graph RAG in Healthcare Operations (LangChain + LangGraph)
+1. Problem Statement & Objective
+Design, build, and benchmark two distinct Retrieval-Augmented Generation (RAG) architectures—Hybrid RAG and Graph RAG—using LangChain and LangGraph within a unified Healthcare Operations & Clinical Compliance domain. Use both pipelines end-to-end, configure role-based guardrails, expose interactive graph/workflow visualizations, and empirically compare retrieval accuracy, multi-hop reasoning, and inference latency across identical healthcare datasets.
+ 
+2. System Prompt (CO-STAR Framework) & Healthcare Practice Guardrails
+Implement a dynamic system prompt using the CO-STAR framework that adapts based on the user's selected healthcare practice area on the UI frontend:
+ 
+Context: Enterprise AI advisory assistant operating on clinical protocols, hospital standard operating procedures (SOPs), and healthcare regulatory policies.
+Objective: Answer operational, clinical compliance, and reimbursement queries strictly from retrieved context chunks and knowledge graph entities without fabrication.
+Style: Structured, clinical, and audit-ready with mandatory inline source citations ([Source: Document Name, Section/Node ID]).
+Tone: Objective, precise, and compliant with medical/regulatory standards.
+Audience: Healthcare administrators, clinical compliance officers, and medical auditors.
+Response: Direct, evidence-backed answers; explicitly flag missing data or unverified clinical claims rather than extrapolating.
+
+Practice Area Guardrail Options (Frontend Selector):
+ 
+Clinical Protocols & Drug Interaction Compliance: Restrict responses strictly to approved formulary guidelines and contraindication records; refuse direct patient diagnosis or personalized prescription advice.
+Healthcare Regulatory & Data Privacy (HIPAA / DISHA): Enforce strict redaction of Protected Health Information (PHI) and restrict answers to statutory compliance, consent rules, and audit mandates.
+Claims Adjudication & Provider Network Operations: Limit answers to policy coverage rules, ICD-10/CPT coding criteria, and pre-authorization workflows; flag out-of-network exceptions.
+3. Architecture Design: Pipeline Steps (1 to 6)
+Learners must configure and implement both pipelines using LangChain components orchestrated via LangGraph state machines.
+ 
+4. Hyperparameters & KPIs Configuration
+Configure the UI to expose  hyperparameters and track live KPIs per query execution:
+ 
+5. Application UI Tabs Specification
+Build a multi-tab frontend application containing the following 5 tabs:
+ 
+Tab 1: Data Ingestion & Interactive Chat
+ 
+Upload healthcare documents (PDF/DOCX/TXT), select the active Practice Area Guardrail, choose the execution mode (Hybrid RAG vs. Graph RAG), and query the system with inline source citations.
+Tab 2: 3D Spherical Knowledge Graph Explorer
+ 
+Render an interactive 3D spherical node-link visualization of the uploaded healthcare corpus showing extracted entities (nodes) and relationships (edges). Allow learners to select and deselect specific nodes and edges live to dynamically filter the active subgraph context used during retrieval.
+Tab 3: LangGraph Execution Workflow Graph
+ 
+Display the interactive LangGraph state-machine DAG (e.g., Query Router → Sparse/Dense Search / Cypher Traversal → RRF Reranker → Guardrail Check → Synthesizer). Allow learners to select and deselect nodes and conditional edges live to enable, bypass, or test individual pipeline stages.
+Tab 4: Hyperparameters & Live KPIs Dashboard
+ 
+Provide interactive sliders/inputs for the 4 hyperparameters alongside live gauges and stage-by-stage latency breakdowns for the 4 KPIs.
+Tab 5: Live Comparative Analysis (Hybrid RAG vs. Graph RAG)
+ 
+Execute the same healthcare query across both pipelines simultaneously and display a side-by-side comparison table and performance charts contrasting retrieved context, answer completeness, multi-hop accuracy, faithfulness, and latency.
+6. Expected Comparative Evaluation Matrix
+Learners must validate their implementation against single-hop policy lookups and multi-hop clinical dependency queries using the following benchmark structure:
+ 
+Evaluation Dimension	Hybrid RAG (BM25 + Dense + RRF + Reranker)	Graph RAG (LangGraph + Knowledge Graph + Vector)
+Exact Code / Clause Lookup (e.g., specific ICD-10 code or SOP clause)	High — BM25 lexical matching + Cross-Encoder pinpoints exact terminology rapidly.	Moderate–High — Requires entity mapping before retrieving linked text chunks.
+Multi-Hop Relational Queries (e.g., linking drug contraindications across multiple protocols)	Low–Moderate — Limited by isolated chunk boundaries; misses implicit cross-document links.	High — Traverses multi-hop entity edges (1–3 hops) to synthesize connected facts.
+Ingestion & Indexing Overhead	Low — Fast chunking, embedding, and inverted index creation.	High — Requires LLM-based entity/relation extraction and graph schema construction.
+Inference Latency	Low — Parallel vector/BM25 lookup followed by lightweight reranking.	Moderate–High — Includes query entity extraction, multi-hop graph traversal, and subgraph synthesis.
+Displaying Case Study Comparative Evaluation.txt.

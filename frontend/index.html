@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Healthcare RAG: Hybrid vs Graph</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="app.css">
+<script src="https://unpkg.com/3d-force-graph@1"></script>
+<script src="https://unpkg.com/cytoscape@3/dist/cytoscape.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<header><h1>Healthcare Ops RAG <small>Hybrid RAG vs Graph RAG · LangChain + LangGraph</small></h1>
+  <div id="status">connecting…</div></header>
+<nav id="tabs">
+  <button data-tab="t1" class="on">1 · Ingestion &amp; Chat</button><button data-tab="t2">2 · 3D Knowledge Graph</button>
+  <button data-tab="t3">3 · LangGraph Workflow</button><button data-tab="t4">4 · Hyperparameters &amp; KPIs</button>
+  <button data-tab="t5">5 · Live Comparison</button></nav>
+
+<section id="t1" class="tab on">
+  <div class="grid2">
+    <div class="card"><h3>Documents</h3>
+      <input type="file" id="files" multiple accept=".pdf,.docx,.txt">
+      <button id="upload">Upload &amp; index</button> <button id="samples" class="alt">Load sample corpus</button>
+      <pre id="ingestInfo">No documents ingested.</pre>
+      <h3>Practice area guardrail</h3><select id="area"></select>
+      <details><summary>View active CO-STAR system prompt</summary><pre id="promptView"></pre></details>
+      <h3>Execution mode</h3>
+      <label><input type="radio" name="mode" value="hybrid" checked> Hybrid RAG (BM25 + Dense + RRF + Reranker)</label><br>
+      <label><input type="radio" name="mode" value="graph"> Graph RAG (Knowledge Graph + Vector)</label>
+    </div>
+    <div class="card"><h3>Chat</h3><div id="chat"></div>
+      <div class="row"><input id="q" placeholder="e.g. Does CPT 93000 require pre-authorization?" ><button id="ask">Ask</button></div>
+      <div class="hint">Try: “Which drugs are contraindicated with Fluconazole and what monitoring protocol applies?”</div></div>
+  </div></section>
+
+<section id="t2" class="tab"><div class="card">
+  <div class="row"><b>Click a node or edge to deselect/select it.</b> Deselected items are removed from the Graph RAG subgraph.
+    <button id="resetSel" class="alt">Reselect all</button><span id="selInfo"></span></div>
+  <div id="legend"></div><div id="g3d"></div></div></section>
+
+<section id="t3" class="tab"><div class="card">
+  <div class="row"><select id="wfmode"><option value="hybrid">Hybrid RAG workflow</option><option value="graph">Graph RAG workflow</option></select>
+    <b>Click a node (or dashed conditional edge) to bypass/enable it.</b> Orange = last run trace.</div>
+  <div id="cy"></div><pre id="traceInfo"></pre></div></section>
+
+<section id="t4" class="tab"><div class="grid2">
+  <div class="card"><h3>Hyperparameters</h3><div id="sliders"></div>
+    <div class="row"><select id="kmode"><option value="hybrid">Hybrid RAG</option><option value="graph">Graph RAG</option></select>
+    <input id="kq" placeholder="query (defaults to last chat question)"><button id="krun">Run &amp; measure</button></div></div>
+  <div class="card"><h3>Live KPIs</h3><div id="gauges"></div></div>
+  <div class="card wide"><h3>Stage-by-stage latency (ms)</h3><canvas id="latChart" height="90"></canvas></div></div></section>
+
+<section id="t5" class="tab"><div class="card">
+  <div class="row"><input id="cq" placeholder="Healthcare query to run on both pipelines" value="Which drugs are contraindicated with Fluconazole, and what monitoring protocol applies to the anticoagulant among them?">
+    <button id="cmp">Compare</button><button id="bench" class="alt">Run benchmark matrix</button></div>
+  <div id="cmpOut"></div>
+  <div class="grid2"><div><canvas id="kpiChart" height="140"></canvas></div><div><canvas id="cmpLat" height="140"></canvas></div></div>
+  <div id="benchOut"></div></div></section>
+<script src="app.js"></script></body></html>

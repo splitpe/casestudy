@@ -1,0 +1,19 @@
+Clinical Formulary & Drug Interaction Protocol (Doc FRM-100)
+
+Section 1.1 Warfarin
+Warfarin is an approved anticoagulant on Tier 1 of the hospital formulary. Warfarin is contraindicated with Fluconazole because Fluconazole inhibits CYP2C9 and raises INR, increasing bleeding risk. Patients on Warfarin require INR monitoring per Protocol CP-22.
+
+Section 1.2 Fluconazole
+Fluconazole is an antifungal on Tier 2 of the formulary. Fluconazole is contraindicated with Warfarin and with Simvastatin (QT and myopathy risk). Pharmacy must flag any co-prescription of Fluconazole at order entry.
+
+Section 1.3 Simvastatin
+Simvastatin is a statin on Tier 1. Simvastatin dose must not exceed 20 mg/day when co-administered with Amiodarone. Simvastatin is contraindicated with Fluconazole.
+
+Section 1.4 Amiodarone
+Amiodarone is an antiarrhythmic on Tier 2 requiring pre-authorization under Claims Policy CLM-300 Clause 4.2. Amiodarone interacts with Simvastatin and Warfarin.
+
+Section 2.1 Protocol CP-22 INR Monitoring
+Patients on Warfarin must have INR checked within 72 hours of starting any interacting drug. Deviations must be documented in the clinical audit log. Escalation to the Pharmacy Compliance Officer is mandatory when INR exceeds 4.0.
+
+Section 2.2 Refusal Rule
+The assistant must not provide patient-specific diagnosis or personalized prescription advice. Only formulary and contraindication records may be cited.

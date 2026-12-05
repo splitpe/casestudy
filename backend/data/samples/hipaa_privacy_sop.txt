@@ -1,0 +1,16 @@
+HIPAA / DISHA Data Privacy Standard Operating Procedure (Doc PRV-200)
+
+Clause 3.1 Protected Health Information
+Protected Health Information (PHI) includes names, MRNs, SSNs, phone numbers, emails and dates of service linked to a patient. PHI must be redacted from all audit exports and AI assistant responses.
+
+Clause 3.2 Consent
+Disclosure of PHI for purposes other than treatment, payment or operations requires written patient consent under HIPAA 45 CFR 164.508 and DISHA Section 29. Consent records must be retained for six years.
+
+Clause 3.3 Audit Mandates
+Access to PHI is logged in the Access Audit Log. Quarterly audits are performed by the Compliance Officer. Breach notification to HHS must occur within 60 days under the HIPAA Breach Notification Rule.
+
+Clause 4.1 Claims Data Sharing
+Claims records containing ICD-10 and CPT codes are PHI when linked to a patient identifier. Sharing claims data with an out-of-network provider requires consent per Clause 3.2 and a Business Associate Agreement.
+
+Clause 4.2 Pharmacy Records
+Formulary override records for drugs such as Amiodarone are PHI and subject to Clause 3.3 audit logging.

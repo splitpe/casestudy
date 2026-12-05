@@ -1,0 +1,13 @@
+Claims Adjudication & Provider Network Policy (Doc CLM-300)
+
+Clause 4.1 ICD-10 Coding Criteria
+ICD-10 code I48.91 (Unspecified atrial fibrillation) is covered when supported by ECG documentation. ICD-10 code E11.9 (Type 2 diabetes without complications) is covered for CPT 99213 office visits.
+
+Clause 4.2 Pre-Authorization
+CPT 93000 (electrocardiogram) does not require pre-authorization. Amiodarone therapy for ICD-10 I48.91 requires pre-authorization submitted at least 5 business days before dispensing. Warfarin therapy for I48.91 does not require pre-authorization.
+
+Clause 4.3 Out-of-Network Exceptions
+Claims from out-of-network providers are denied unless emergency care applies or no in-network provider is available within 50 miles. Out-of-network exceptions must be flagged to the Network Operations team, and claim data sharing follows PRV-200 Clause 4.1.
+
+Clause 5.1 Reimbursement
+CPT 99213 reimburses at 80 percent of the allowed amount for in-network providers. Denied claims may be appealed within 180 days.
